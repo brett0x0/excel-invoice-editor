@@ -13,7 +13,7 @@ A secure, browser-based tool designed to edit the `wk_50.xlsx` wage slip templat
 
 ## Usage
 
-1.  Open the [Live Application](https://dontahor.github.io/excel-invoice-editor/).
+1.  Open the [Live Application](https://brett0x0.github.io/excel-invoice-editor/).
 2.  Drag and drop your current wage slip workbook (for example `wk_50.xlsx`).
 3.  Edit the details (hours, rate, dates).
 4.  Click **Save & Download**.
