@@ -1,8 +1,8 @@
+import { AnimatePresence, motion as Motion, MotionConfig } from 'framer-motion';
+import { Coffee, FileText } from 'lucide-react';
 import { useState } from 'react';
 import { FileUpload } from './components/FileUpload';
 import { InvoiceForm } from './components/InvoiceForm';
-import { FileText, Coffee } from 'lucide-react';
-import { AnimatePresence, MotionConfig, motion as Motion } from 'framer-motion';
 
 let xlsxPopulatePromise;
 
@@ -314,7 +314,7 @@ function App() {
     try {
       if (formData.template === WEEKLY_TEMPLATE) {
         worksheet.cell('B1').value(`Invoice: ${invoiceNumber}`);
-        worksheet.cell('B2').value(invoiceDate).style('numberFormat', 'DD/MM/YYYY');
+        worksheet.cell('B2').value(formatDateForSheetText(formData.invoiceDate));
         worksheet.cell('B15').value(
           `Confirmation of hours worked From ${formatDateForSheetText(formData.periodStart)} - ${formatDateForSheetText(formData.periodEnd)}`
         );
@@ -373,60 +373,60 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <main className="min-h-screen px-4 py-6 sm:px-6 md:p-24 flex flex-col items-center justify-center relative bg-transparent">
-      <div className="bg-gradient" />
+        <div className="bg-gradient" />
 
-      <div className="max-w-2xl w-full">
-        <header className="text-center mb-8 md:mb-12">
-          <div className="inline-block p-4 rounded-2xl bg-indigo-500/10 mb-6 border border-indigo-500/20 backdrop-blur-sm shadow-xl shadow-indigo-500/10">
-            <FileText className="w-12 h-12 text-indigo-400" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight text-white drop-shadow-sm">Percy's Wage Slip Editor</h1>
-          <p className="text-slate-400 text-base md:text-lg">Upload your Slip</p>
-        </header>
+        <div className="max-w-2xl w-full">
+          <header className="text-center mb-8 md:mb-12">
+            <div className="inline-block p-4 rounded-2xl bg-indigo-500/10 mb-6 border border-indigo-500/20 backdrop-blur-sm shadow-xl shadow-indigo-500/10">
+              <FileText className="w-12 h-12 text-indigo-400" />
+            </div>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight text-white drop-shadow-sm">Percy's Wage Slip Editor</h1>
+            <p className="text-slate-400 text-base md:text-lg">Upload your Slip</p>
+          </header>
 
-        <AnimatePresence mode="wait">
-          {!formData ? (
-            <Motion.div
-              key="upload"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="glass-card"
-            >
-              <FileUpload
-                errorMessage={errorMessage}
-                isProcessing={isProcessing}
-                onFileUpload={handleFileUpload}
-              />
-            </Motion.div>
-          ) : (
-            <Motion.div
-              key="form"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-            >
-              <InvoiceForm
-                data={formData}
-                errorMessage={errorMessage}
-                isSaving={isProcessing}
-                onChange={handleChange}
-                onSave={handleSave}
-                onCancel={resetForm}
-                fileName={file?.name}
-              />
-            </Motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+          <AnimatePresence mode="wait">
+            {!formData ? (
+              <Motion.div
+                key="upload"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+                className="glass-card"
+              >
+                <FileUpload
+                  errorMessage={errorMessage}
+                  isProcessing={isProcessing}
+                  onFileUpload={handleFileUpload}
+                />
+              </Motion.div>
+            ) : (
+              <Motion.div
+                key="form"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                <InvoiceForm
+                  data={formData}
+                  errorMessage={errorMessage}
+                  isSaving={isProcessing}
+                  onChange={handleChange}
+                  onSave={handleSave}
+                  onCancel={resetForm}
+                  fileName={file?.name}
+                />
+              </Motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
-      <footer className="mt-10 md:mt-12 text-slate-500 text-sm font-medium flex items-center justify-center gap-2">
-        <span>Powered by coffee</span>
-        <Coffee className="w-4 h-4 text-amber-600" />
-      </footer>
-    </main>
+        <footer className="mt-10 md:mt-12 text-slate-500 text-sm font-medium flex items-center justify-center gap-2">
+          <span>Powered by coffee</span>
+          <Coffee className="w-4 h-4 text-amber-600" />
+        </footer>
+      </main>
     </MotionConfig>
   );
 }
