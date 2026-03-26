@@ -314,7 +314,7 @@ function App() {
     try {
       if (formData.template === WEEKLY_TEMPLATE) {
         worksheet.cell('B1').value(`Invoice: ${invoiceNumber}`);
-        worksheet.cell('B2').value(invoiceDate);
+        worksheet.cell('B2').value(invoiceDate).style('numberFormat', 'DD/MM/YYYY');
         worksheet.cell('B15').value(
           `Confirmation of hours worked From ${formatDateForSheetText(formData.periodStart)} - ${formatDateForSheetText(formData.periodEnd)}`
         );
@@ -323,15 +323,15 @@ function App() {
         worksheet.cell('C19').value(total);
       } else {
         worksheet.cell('E1').value(invoiceNumber);
-        worksheet.cell('E2').value(invoiceDate);
-        worksheet.cell('E3').value(periodStart);
-        worksheet.cell('E4').value(periodEnd);
+        worksheet.cell('E2').value(invoiceDate).style('numberFormat', 'DD/MM/YYYY');
+        worksheet.cell('E3').value(periodStart).style('numberFormat', 'DD/MM/YYYY');
+        worksheet.cell('E4').value(periodEnd).style('numberFormat', 'DD/MM/YYYY');
         worksheet.cell('C15').value(hours);
         worksheet.cell('D15').value(rate);
         worksheet.cell('E15').value(total);
         worksheet.cell('E26').value(total);
         worksheet.cell('E27').value(total);
-        worksheet.cell('A15').value(periodEnd);
+        worksheet.cell('A15').value(periodEnd).style('numberFormat', 'DD/MM/YYYY');
         worksheet.cell('B15').value(
           `Hours worked (${formatDateForDescription(formData.periodStart)}–${formatDateForDescription(formData.periodEnd)})`
         );
